@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gunsen solo : le conseil de guerre</title>
+<meta name="description" content="Compagnon solo en français pour le jeu de société Gunsen : La bataille de Toshi Ranbo.">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --ink: #f6eedc;
+  --soft: #c4bccf;
+  --gold: #e4b657;
+  --gold-dim: rgba(228, 182, 87, 0.35);
+  --crimson: #9e2424;
+  --crimson-bright: #c9382e;
+  --lacquer: rgba(24, 19, 36, 0.90);
+  --lacquer-light: rgba(42, 33, 60, 0.85);
+  --paper-line: rgba(246, 238, 220, 0.12);
+  --shadow-deep: 0 12px 32px rgba(0, 0, 0, 0.55);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font: 15px/1.55 "Zen Kaku Gothic New", sans-serif;
+  background:
+    radial-gradient(circle at 76% 145px, #ffbe73 0 48px, rgba(242, 140, 72, 0.42) 50px, rgba(190, 62, 58, 0.18) 110px, transparent 190px),
+    radial-gradient(ellipse at 20% 0%, rgba(120, 38, 62, 0.45), transparent 55%),
+    linear-gradient(180deg, #1b132d 0%, #4e223b 180px, #7b2d3c 250px, #1d152a 390px, #0d0a16 100%) fixed;
+  overflow-x: hidden;
+}
+
+/* Texture papier washi / grain subtil */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.045;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 2px, #fff 2px, #fff 3px),
+    repeating-linear-gradient(90deg, transparent, transparent 3px, #f6eedc 3px, #f6eedc 4px);
+}
+
+/* Motif seigaiha discret sur le bas */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.06;
+  background-image:
+    radial-gradient(circle at 100% 150%, #e4b657 24%, transparent 25%),
+    radial-gradient(circle at 0 150%, #e4b657 24%, transparent 25%),
+    radial-gradient(circle at 50% 100%, #e4b657 24%, transparent 25%);
+  background-size: 56px 28px;
+}
+
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* En-tête théâtral avec château et nuages ukiyo-e */
+header {
+  position: relative;
+  height: 205px;
+  overflow: hidden;
+  text-align: center;
+  padding-top: 26px;
+  z-index: 2;
+  border-bottom: 1px solid rgba(228, 182, 87, 0.28);
+}
+
+header .subtitle {
+  font: 500 0.88rem/1.2 "Shippori Mincho", serif;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 8px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+header h1 {
+  font: 800 clamp(2.8rem, 8vw, 4.1rem)/1 "Shippori Mincho", serif;
+  letter-spacing: 0.2em;
+  margin: 0;
+  padding-left: 0.2em;
+  background: linear-gradient(180deg, #fff6df 0%, #f0c96f 65%, #c78b33 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85));
+}
+
+.cloud {
+  position: absolute;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(246, 212, 162, 0.14), rgba(246, 212, 162, 0.05), transparent);
+  pointer-events: none;
+  animation: drift 42s linear infinite;
+}
+.cloud.c1 { top: 44px; left: -20%; width: 320px; }
+.cloud.c2 { top: 88px; left: -35%; width: 420px; animation-duration: 58s; animation-delay: -18s; opacity: 0.7; }
+@keyframes drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(160vw); }
+}
+
+/* Silhouette château Toshi Ranbo + Torii */
+header svg.skyline {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 1100px);
+  height: 95px;
+  pointer-events: none;
+}
+
+main {
+  position: relative;
+  z-index: 3;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 14px 14px 48px;
+}
+
+h2, h3 {
+  font-family: "Shippori Mincho", serif;
+  line-height: 1.25;
+  margin: 0 0 0.55em;
+  letter-spacing: 0.04em;
+}
+h2 { font-size: 1.38rem; color: #fff4da; }
+h3 { font-size: 1.12rem; color: var(--gold); }
+
+/* Panneaux laqués */
+section {
+  position: relative;
+  background: var(--lacquer);
+  border: 1px solid var(--gold-dim);
+  border-top: 5px solid var(--c, var(--gold));
+  border-radius: 6px;
+  padding: 16px;
+  margin: 14px 0;
+  box-shadow: var(--shadow-deep), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+
+section .watermark {
+  position: absolute;
+  right: -10px;
+  bottom: -24px;
+  font: 800 8.5rem/1 "Shippori Mincho", serif;
+  color: var(--c, var(--gold));
+  opacity: 0.08;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Boutons & champs */
+button, select, input {
+  font: inherit;
+  color: var(--ink);
+  background: var(--lacquer-light);
+  border: 1px solid rgba(228, 182, 87, 0.42);
+  border-radius: 5px;
+  padding: 9px 13px;
+  transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+button { cursor: pointer; }
+button:hover:not(:disabled) {
+  border-color: var(--gold);
+  box-shadow: 0 0 12px rgba(228, 182, 87, 0.25);
+  transform: translateY(-1px);
+}
+button:active:not(:disabled) { transform: translateY(0); }
+
+button.go {
+  background: linear-gradient(180deg, #b8322a 0%, #831f1a 100%);
+  border: 1px solid var(--gold);
+  color: #fff6e0;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 14px rgba(158, 36, 36, 0.45);
+}
+button.go:hover:not(:disabled) {
+  background: linear-gradient(180deg, #cf3c33 0%, #96241f 100%);
+  box-shadow: 0 6px 18px rgba(228, 182, 87, 0.35);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0;
+}
+
+/* Barre d'onglets */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  background: rgba(15, 11, 24, 0.72);
+  border: 1px solid rgba(228, 182, 87, 0.28);
+  border-radius: 8px;
+  margin: 12px 0;
+}
+.tabs button {
+  flex: 1 1 auto;
+  min-width: 78px;
+  padding: 8px 10px;
+  font-size: 0.88rem;
+  border-color: transparent;
+  background: transparent;
+}
+.tabs button.go {
+  border-color: var(--gold);
+}
+.tabs button.util {
+  flex: 0 1 auto;
+  background: rgba(42, 33, 60, 0.75);
+  border-color: rgba(228, 182, 87, 0.28);
+  font-size: 0.82rem;
+}
+
+/* Bannières Sashimono */
+.banners {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 6px 0 14px;
+}
+.ban {
+  flex: 1;
+  min-width: 76px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--c) 0%, rgba(0, 0, 0, 0.45) 140%);
+  padding: 10px 4px 22px;
+  border-top: 3px solid var(--gold);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
+  text-shadow: 0 1px 3px #000;
+  opacity: 0.62;
+  transition: transform 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+  position: relative;
+}
+.ban.now {
+  opacity: 1;
+  transform: translateY(6px);
+  filter: drop-shadow(0 6px 14px rgba(228, 182, 87, 0.45));
+}
+.ban .hanko {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 5px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 240, 200, 0.82);
+  background: rgba(0, 0, 0, 0.26);
+  display: grid;
+  place-items: center;
+  font: 800 1.55rem/1 "Shippori Mincho", serif;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.4);
+}
+.ban .name {
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: block;
+}
+.pearls {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  margin-top: 6px;
+}
+.pearl {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 240, 200, 0.7);
+  background: rgba(0, 0, 0, 0.35);
+}
+.pearl.on {
+  background: var(--gold);
+  border-color: #fff6df;
+  box-shadow: 0 0 6px var(--gold);
+}
+
+/* Rivière des Ordres façon tablettes laquées */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 9px;
+  margin: 10px 0;
+}
+.cards button {
+  position: relative;
+  aspect-ratio: 2/3;
+  padding: 6px 4px;
+  border: 2px solid rgba(228, 182, 87, 0.65);
+  border-radius: 7px;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.16), transparent 60%),
+    var(--k);
+  font: 800 clamp(1.4rem, 4.5vw, 2.05rem)/1 "Shippori Mincho", serif;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(255, 246, 224, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.cards button.empty {
+  border-style: dashed;
+  border-color: rgba(228, 182, 87, 0.35);
+  background: rgba(10, 8, 18, 0.55);
+  color: var(--soft);
+}
+.cards button .num {
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  font: 700 0.68rem/1 "Zen Kaku Gothic New", sans-serif;
+  color: rgba(255, 246, 224, 0.78);
+}
+.cards button small {
+  font: 700 0.65rem/1.15 "Zen Kaku Gothic New", sans-serif;
+  color: #fff6df;
+  letter-spacing: 0.02em;
+}
+.cards .pick {
+  animation: pickCard 1.1s forwards;
+  z-index: 4;
+}
+@keyframes pickCard {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-18px) scale(1.1); box-shadow: 0 0 28px var(--gold), 0 12px 24px rgba(0,0,0,0.6); }
+  100% { transform: translateY(-18px) scale(1.1); box-shadow: 0 0 28px var(--gold), 0 12px 24px rgba(0,0,0,0.6); }
+}
+
+blockquote {
+  font: 700 1.16rem/1.4 "Shippori Mincho", serif;
+  color: var(--gold);
+  margin: 8px 0 14px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--gold);
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 0 5px 5px 0;
+}
+
+/* Bandeau théâtral */
+#banner-flash {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.92);
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0;
+  min-width: min(92vw, 440px);
+  text-align: center;
+  padding: 22px 26px;
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  background: rgba(18, 12, 26, 0.94);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.85), 0 0 22px var(--c, var(--gold));
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+#banner-flash.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+#banner-flash .fk {
+  font: 800 3.2rem/1 "Shippori Mincho", serif;
+  color: var(--gold);
+}
+#banner-flash .ft {
+  font: 700 1.15rem/1.3 "Shippori Mincho", serif;
+  margin-top: 6px;
+}
+
+/* Dés visuels de combat */
+.dice-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.die {
+  width: 68px;
+  padding: 8px 6px;
+  border-radius: 8px;
+  border: 2px solid rgba(228, 182, 87, 0.55);
+  background: linear-gradient(145deg, #2b223d, #191326);
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+  animation: diePop 0.35s ease backwards;
+}
+.die .icon { font-size: 1.35rem; line-height: 1.1; }
+.die .lbl { font-size: 0.68rem; color: var(--soft); margin-top: 3px; }
+@keyframes diePop {
+  from { transform: scale(0.5) rotate(-14deg); opacity: 0; }
+  to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.ex button {
+  font-size: 0.83rem;
+  padding: 6px 10px;
+}
+.ex button.on {
+  background: linear-gradient(180deg, #f0c96f, #c99436);
+  color: #161124;
+  border-color: #fff6df;
+  font-weight: 700;
+}
+
+li { margin: 7px 0; }
+small { color: var(--soft); }
+
+.win-box {
+  text-align: center;
+  border-top-width: 6px;
+  border-color: var(--gold);
+  background: radial-gradient(circle at 50% 0%, rgba(228, 182, 87, 0.25), var(--lacquer) 70%);
+}
+
+@media (max-width: 520px) {
+  header { height: 170px; padding-top: 18px; }
+  .cards { gap: 5px; }
+  .cards button { border-width: 1.5px; }
+  .ban .hanko { width: 38px; height: 38px; font-size: 1.3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud, .cards .pick, .die { animation: none !important; }
+  .cards .pick { outline: 3px solid var(--gold); }
+  #bg-canvas { display: none; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<header>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <h1>軍扇</h1>
+  <div class="subtitle">Gunsen · La bataille de Toshi Ranbo</div>
+  <svg class="skyline" viewBox="0 0 1100 95" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <!-- Montagnes lointaines -->
+    <path d="M0,95 L0,72 Q120,38 240,68 T520,54 T820,66 T1100,45 L1100,95 Z" fill="#181022" opacity="0.8"/>
+    <!-- Silhouette château Toshi Ranbo (tenshukaku) -->
+    <path d="M470,95 L470,74 L462,74 L478,61 L486,61 L486,50 L476,50 L496,35 L506,35 L506,25 L498,25 L522,10 L546,25 L538,25 L538,35 L548,35 L568,50 L558,50 L558,61 L566,61 L582,74 L574,74 L574,95 Z" fill="#0d0a16"/>
+    <!-- Torii à gauche -->
+    <g fill="#0d0a16" transform="translate(210,50)">
+      <rect x="0" y="6" width="60" height="5" rx="1"/>
+      <rect x="6" y="15" width="48" height="4"/>
+      <rect x="11" y="11" width="6" height="36"/>
+      <rect x="43" y="11" width="6" height="36"/>
+    </g>
+    <!-- Sol -->
+    <path d="M0,95 L0,84 L200,82 L380,86 L620,82 L880,86 L1100,80 L1100,95 Z" fill="#0d0a16"/>
+  </svg>
+</header>
+
+<main id="app"></main>
+<div id="banner-flash" aria-live="polite"></div>
+
+<script>
+// === Données originales préservées à l'identique ===
+const CLANS = {
+  Crabe:    ['蟹', '#35507e', 'La muraille avance. Rien ne passera.', 0],
+  Grue:     ['鶴', '#2f7fa8', 'La grâce précède toujours la lame.', 2],
+  Dragon:   ['龍', '#2c7a50', 'La montagne a déjà vu votre défaite.', 2],
+  Lion:     ['獅', '#9a6c12', 'Mille ancêtres marchent avec nous !', 1],
+  Phénix:   ['鳳', '#b4501c', 'Les éléments ont rendu leur jugement.', 3],
+  Scorpion: ['蠍', '#8c202f', 'Vous regardez la mauvaise main.', 2],
+  Licorne:  ['麒', '#6b4596', 'Au galop, avant qu’ils ne comprennent !', 1]
+};
+const COLS = [
+  ['Armurerie',   '#2f5f9e', '刀'],
+  ['Recrutement', '#b98a1c', '兵'],
+  ['Influence',   '#6d3f8f', '旗'],
+  ['Expansion',   '#7b634c', '城']
+];
+const EX = [
+  ['a1',    'Victoire en attaque'],
+  ['a2',    '2ᵉ victoire en attaque'],
+  ['g1',    'Objectif de clan'],
+  ['g2',    '2ᵉ objectif'],
+  ['bat',   '2 bâtiments'],
+  ['tac',   '3 tactiques'],
+  ['nob',   '3 actions de Noble'],
+  ['san',   '2 sanctuaires'],
+  ['prise', 'Occuper Toshi Ranbo'],
+  ['tient', 'Maintenir Toshi Ranbo'],
+  ['vil',   '3 villages']
+];
+const LV = {
+  Recrue:   { n: [5, 9, 13], g: [9, 15], f: 0 },
+  Samouraï: { n: [4, 7, 10], g: [7, 12], f: 0 },
+  Daimyō:   { n: [3, 5, 8],  g: [5, 9],  f: 1 }
+};
+
+const KEY = 'gunsen2';
+let S = null, hist = [], view = 'jeu', busy = false, audio = null, flashTimer = null;
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+
+const $ = id => document.getElementById(id);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const snap = () => { hist.push(JSON.stringify(S)); if (hist.length > 30) hist.shift(); };
+const count = p => Object.values(p.ex).filter(Boolean).length;
+
+// === Atmosphère sonore (Web Audio API sans fichiers externes) ===
+function getCtx() {
+  if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+  if (audio.state === 'suspended') audio.resume();
+  return audio;
+}
+function drum() {
+  if (S && S.mute) return;
+  try {
+    const ctx = getCtx();
+    [0, 0.28, 0.52].forEach((d, idx) => {
+      const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + d;
+      o.type = 'sine';
+      o.frequency.setValueAtTime(idx === 2 ? 140 : 115, t);
+      o.frequency.exponentialRampToValueAtTime(40, t + 0.28);
+      g.gain.setValueAtTime(idx === 2 ? 0.68 : 0.52, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+      o.connect(g).connect(ctx.destination);
+      o.start(t);
+      o.stop(t + 0.35);
+    });
+  } catch (e) {}
+}
+function sfxGong() {
+  if (S && S.mute) return;
+  try {
+    const ctx = getCtx(), t = ctx.currentTime;
+    [196, 294, 392].forEach((f, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = i === 0 ? 'triangle' : 'sine';
+      o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0.18 / (i + 1), t);
+      g.gain.exponentialRampToValueAtTime(0.0008, t + 1.1);
+      o.connect(g).connect(ctx.destination);
+      o.start(t);
+      o.stop(t + 1.15);
+    });
+  } catch (e) {}
+}
+function sfxClick() {
+  if (S && S.mute) return;
+  try {
+    const ctx = getCtx(), t = ctx.currentTime;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(420, t);
+    o.frequency.exponentialRampToValueAtTime(160, t + 0.05);
+    g.gain.setValueAtTime(0.14, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+    o.connect(g).connect(ctx.destination);
+    o.start(t);
+    o.stop(t + 0.065);
+  } catch (e) {}
+}
+function sfxClash() {
+  if (S && S.mute) return;
+  try {
+    const ctx = getCtx(), t = ctx.currentTime;
+    const len = ctx.sampleRate * 0.25;
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.06));
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(2200, t);
+    bp.Q.setValueAtTime(3.2, t);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.35, t);
+    src.connect(bp).connect(g).connect(ctx.destination);
+    src.start(t);
+  } catch (e) {}
+}
+
+function flashBanner(kanji, title, color) {
+  const el = $('banner-flash');
+  if (!el) return;
+  el.style.setProperty('--c', color || 'var(--gold)');
+  el.innerHTML = `<div class="fk">${kanji}</div><div class="ft">${title}</div>`;
+  el.classList.add('show');
+  clearTimeout(flashTimer);
+  flashTimer = setTimeout(() => el.classList.remove('show'), 1450);
+}
+
+// === Mise en place ===
+function setup() {
+  $('app').innerHTML = `
+  <section style="--c:var(--gold)">
+    <div class="watermark">軍</div>
+    <h2>Le conseil de guerre</h2>
+    <p>Jouez sur votre plateau physique. Les daimyō rivaux choisissent leurs cartes Ordre dans la même rivière que vous et vous dictent leurs mouvements.</p>
+    <div class="row">Votre clan
+      <select id="me">${Object.keys(CLANS).map(c => `<option value="${c}">${CLANS[c][0]} ${c}</option>`).join('')}</select>
+    </div>
+    <div class="row">Rivaux
+      <select id="nb"><option>1</option><option selected>2</option><option>3</option></select>
+    </div>
+    <div class="row">Difficulté
+      <select id="lv"><option>Recrue</option><option selected>Samouraï</option><option>Daimyō</option></select>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="go" id="start">Déployer les bannières</button>
+    </div>
+  </section>`;
+
+  $('start').onclick = () => {
+    const o = Object.keys(CLANS)
+      .filter(c => c !== $('me').value)
+      .sort(() => Math.random() - 0.5)
+      .slice(0, +$('nb').value);
+    S = {
+      lv: $('lv').value,
+      cur: 0,
+      round: 1,
+      step: null,
+      river: [null, null, null, null, null],
+      log: [],
+      p: [$('me').value, ...o].map(c => ({
+        clan: c, ex: {}, col: [0, 0, 0, 0], noble: 0, exp: 0, turns: 0, tile: []
+      }))
+    };
+    hist = [];
+    view = 'jeu';
+    sfxGong();
+    save();
+    render();
+  };
+}
+
+// === Logique de l'automa (inchangée) ===
+function score(p, c) {
+  const need = [2, p.turns < 6 ? 3 : 1.5, 2, p.exp < 5 ? 3 : 0][c];
+  return need + (CLANS[p.clan][3] === c ? 1 : 0) - p.col[c] * 0.6 + Math.random() * 1.5;
+}
+function choose(p) {
+  let best = -1, v = -99;
+  S.river.forEach((c, i) => {
+    if (c !== null) {
+      const s = score(p, c);
+      if (s > v) { v = s; best = i; }
+    }
+  });
+  return best;
+}
+
+function orders() {
+  if (busy) return;
+  const p = S.p[S.cur], i = choose(p);
+  if (i < 0) return;
+  busy = true;
+  drum();
+  flashBanner(CLANS[p.clan][0], `${p.clan} — « ${CLANS[p.clan][2]} »`, CLANS[p.clan][1]);
+  const el = document.querySelector(`[data-r="${i}"]`);
+  if (el) el.classList.add('pick');
+  setTimeout(() => { busy = false; resolve(p, i); }, 1100);
+}
+
+function resolve(p, i) {
+  snap();
+  const L = LV[S.lv], out = [];
+  p.turns++;
+  let c = S.river[i];
+  S.river[i] = null;
+  const noble = p.noble < 3 && p.turns + 1 >= L.n[p.noble];
+  if (noble) {
+    p.noble++;
+    sfxGong();
+    out.push(`<b>Action de Noble</b> : la carte n° ${i + 1} est posée face cachée.`);
+    if (p.noble === 1) {
+      const j = choose(p);
+      if (j >= 0) {
+        c = S.river[j];
+        S.river[j] = null;
+        out.push(`Il prend aussi la carte n° ${j + 1} (${COLS[c][0]}) et la place dans cette colonne.`);
+      }
+      p.col[c]++;
+    } else {
+      c = p.col.indexOf(Math.max(...p.col));
+      if (p.noble === 2) {
+        p.hero = true;
+        out.push(`Placez un héros avec sa plus grande armée, puis il active ${COLS[c][0]}.`);
+      } else {
+        p.col[c] += 2;
+        p.ex.nob = true;
+        out.push(`Ordre spécial : la colonne ${COLS[c][0]} gagne 2 niveaux. Exploit « 3 actions de Noble ».`);
+      }
+    }
+  } else {
+    p.col[c]++;
+    out.push(`Prenez la <b>carte n° ${i + 1}</b> et glissez-la dans sa colonne ${COLS[c][0]}.`);
+  }
+  const n = p.col[c], has = t => p.tile.includes(t);
+  if (c === 0) {
+    out.push(`Ses armes s’aiguisent (niveau ${n}).`);
+    out.push(move(1));
+  }
+  if (c === 1) {
+    out.push(`Recrutez <b>${1 + Math.floor(n / 2) + (has(1) ? 1 : 0)} Troupe(s)</b> au fort ou dans son bâtiment le plus proche de Toshi Ranbo (15 en jeu au maximum).`);
+    out.push(move(1));
+  }
+  if (c === 2) out.push(move(1 + Math.ceil(n / 3)));
+  if (c === 3) {
+    for (let k = 0; k < (has(3) ? 2 : 1) && p.exp < 5; k++) {
+      p.exp++;
+      if (p.exp === 2 || p.exp === 4) {
+        out.push(`Construisez ${p.exp === 2 ? 'son édifice' : 'son camp militaire'} sur un territoire autorisé, au plus près de Toshi Ranbo.`);
+        if (p.exp === 4) p.ex.bat = true;
+      } else {
+        out.push('Il achète une tactique.');
+        if (p.exp === 5) p.ex.tac = true;
+      }
+    }
+    if (p.exp >= 5) out.push('Domaine prospère : recrutez 2 Troupes dans son fort.');
+  }
+  L.g.forEach((t, k) => {
+    if (p.turns === t) {
+      p.ex['g' + (k + 1)] = true;
+      out.push('<b>Objectif de clan atteint.</b>');
+    }
+  });
+  S.step = { c, out };
+  S.log.unshift(`Manche ${S.round}, ${p.clan} : ${COLS[c][0]}`);
+  save();
+  render();
+}
+
+const move = k => `<b>${k} déplacement(s)</b>, selon les priorités de marche.`;
+
+function next() {
+  snap();
+  S.cur = (S.cur + 1) % S.p.length;
+  if (!S.cur) S.round++;
+  S.step = null;
+  sfxClick();
+  save();
+  render();
+}
+
+function river() {
+  const hole = S.river.indexOf(null), bot = S.cur > 0;
+  let h = `<section style="--c:var(--gold)">
+    <div class="watermark">川</div>
+    <h3>La rivière des Ordres</h3>
+    <div class="cards">${S.river.map((c, i) =>
+      c === null
+        ? `<button class="empty" data-r="${i}"><span class="num">n° ${i + 1}</span>?<small>Libre</small></button>`
+        : `<button style="--k:${COLS[c][1]}" data-r="${i}"><span class="num">n° ${i + 1}</span>${COLS[c][2]}<small>${COLS[c][0]}</small></button>`
+    ).join('')}</div>`;
+  if (hole >= 0 && !S.step) {
+    h += `<p>Couleur de la carte n° ${hole + 1} sur votre table ?</p>
+      <div class="row">${COLS.map((c, i) => `<button style="background:${c[1]}" data-f="${i}">${c[2]} ${c[0]}</button>`).join('')}</div>`;
+  } else {
+    h += `<p><small>${bot ? 'Les cartes retirées seront à remplacer.' : 'Touchez la ou les cartes que vous prenez.'}</small></p>`;
+  }
+  return h + `<button id="clear">Rivière défaussée</button></section>`;
+}
+
+// Simulateur visuel de dés Gunsen
+const DIE_FACES = [
+  { icon: '🩸', lbl: 'Sang' },
+  { icon: '🩸', lbl: 'Sang' },
+  { icon: '🛡️', lbl: 'Armure' },
+  { icon: '⚔️', lbl: 'Force +1' },
+  { icon: '⚔️', lbl: 'Force +1' },
+  { icon: '🛡️🩸', lbl: 'Sang / Arm.' }
+];
+
+function render() {
+  if (!S) return setup();
+  const p = S.p[S.cur], bot = S.cur > 0, cl = CLANS[p.clan];
+  const win = count(p) >= 7 ? p : S.p.find(x => count(x) >= 7);
+
+  let h = `<div class="banners">${S.p.map((x, i) => {
+    const cnt = Math.min(count(x), 7);
+    const pearls = Array.from({ length: 7 }, (_, idx) => `<span class="pearl ${idx < cnt ? 'on' : ''}"></span>`).join('');
+    return `<div class="ban ${i === S.cur ? 'now' : ''}" style="--c:${CLANS[x.clan][1]}">
+      <div class="hanko">${CLANS[x.clan][0]}</div>
+      <span class="name">${i ? x.clan : 'Vous'}</span>
+      <div class="pearls">${pearls}</div>
+    </div>`;
+  }).join('')}</div>`;
+
+  if (win) {
+    h += `<section class="win-box" style="--c:${CLANS[win.clan][1]}">
+      <div class="watermark">${CLANS[win.clan][0]}</div>
+      <h2>${win === S.p[0] ? 'Toshi Ranbo est à vous. Victoire !' : `Le clan ${win.clan} inscrit son nom dans l’histoire.`}</h2>
+    </section>`;
+  }
+
+  h += `<div class="tabs">
+    ${[['jeu', 'Tour'], ['combat', 'Bataille'], ['exploits', 'Exploits'], ['regles', 'Mise en place']].map(v =>
+      `<button data-v="${v[0]}" class="${view === v[0] ? 'go' : ''}">${v[1]}</button>`
+    ).join('')}
+    <button class="util" id="undo">Annuler</button>
+    <button class="util" id="mute">${S.mute ? '🔇 Son coupé' : '🔊 Son actif'}</button>
+    <button class="util" id="reset">${S.ask ? 'Confirmer l’abandon' : 'Nouvelle partie'}</button>
+  </div>`;
+
+  if (view === 'jeu') {
+    const full = !S.river.includes(null);
+    h += `<section style="--c:${cl[1]}">
+      <div class="watermark">${cl[0]}</div>
+      <h2>Manche ${S.round} : ${bot ? `le daimyō ${p.clan}` : `à vous, clan ${p.clan}`}</h2>`;
+    if (!bot) {
+      h += `<p>Jouez votre tour, indiquez la carte prise dans la rivière et cochez vos exploits.</p>
+        <button class="go" id="next">Mon tour est terminé</button>`;
+    } else if (!S.step) {
+      h += `<blockquote>« ${cl[2]} »</blockquote>
+        ${full ? '<button class="go" id="orders">Écouter ses ordres</button>' : '<p>Complétez d’abord la rivière ci-dessous.</p>'}`;
+    } else {
+      h += `<ol>${S.step.out.map(o => `<li>${o}</li>`).join('')}</ol>
+        <h3>Priorités de marche</h3>
+        <ol>
+          <li>Entrer dans Toshi Ranbo (force 5 si inoccupé, sinon au moins autant de Troupes que le défenseur).</li>
+          <li>Attaquer une armée voisine qui n’est pas plus grande, la vôtre d’abord.</li>
+          <li>Occuper un sanctuaire libre.</li>
+          <li>Prendre un village.</li>
+          <li>Avancer vers Toshi Ranbo sans l’abandonner s’il l’occupe.</li>
+        </ol>
+        <p><small>Une bataille arrête tout déplacement. Fin de tour : villages, sanctuaires, Toshi Ranbo, puis 3 Troupes minimum sur le plateau.</small></p>
+        <p>Tuiles Amélioration qu’il détient :</p>
+        <div class="row ex">${COLS.map((c, i) => i === 2 ? '' : `<button data-t="${i}" class="${p.tile.includes(i) ? 'on' : ''}">${c[2]} ${c[0]}</button>`).join('')}</div>
+        <button class="go" id="next">Ordres exécutés</button>`;
+    }
+    h += `</section>` + river();
+  }
+
+  if (view === 'combat') {
+    h += `<section style="--c:var(--crimson)">
+      <div class="watermark">戦</div>
+      <h2>La bataille</h2>
+      ${bot ? '' : `<div class="row">Adversaire <select id="foe">${S.p.slice(1).map((x, i) => `<option value="${i + 1}">${CLANS[x.clan][0]} ${x.clan}</option>`).join('')}</select></div>`}
+      <div class="row">Ses Troupes <input id="nbT" type="number" min="1" max="15" value="3" style="width:5em"></div>
+      <div class="row">
+        <label><input type="checkbox" id="def"> Il défend</label>
+        <label><input type="checkbox" id="tr"> À Toshi Ranbo</label>
+      </div>
+      <div class="row">
+        <button class="go" id="fight">Préparer son jet</button>
+        <button id="roll-dice">🎲 Lancer les dés (simulateur)</button>
+      </div>
+      <div id="res"></div>
+      <div id="dice-out"></div>
+      <p><small>Sang moins armure = pertes. La plus grande force l’emporte. <b>En cas d’égalité, l’attaquant gagne</b> s’il lui reste une Troupe. Le perdant bat en retraite et le vainqueur lui vole un village.</small></p>
+    </section>`;
+  }
+
+  if (view === 'exploits') {
+    h += S.p.map((x, i) => `
+      <section style="--c:${CLANS[x.clan][1]}">
+        <div class="watermark">${CLANS[x.clan][0]}</div>
+        <h3>${i ? x.clan : 'Vous'} : ${count(x)}/7</h3>
+        <div class="row ex">${EX.map(e => `<button data-p="${i}" data-e="${e[0]}" class="${x.ex[e[0]] ? 'on' : ''}">${e[1]}</button>`).join('')}</div>
+      </section>`).join('');
+  }
+
+  if (view === 'regles') {
+    h += `<section style="--c:var(--gold)">
+      <div class="watermark">巻</div>
+      <h2>Mise en place</h2>
+      <ul>
+        <li>Plateau ${S.p.length > 3 ? '4 à 6' : '2 et 3'} joueurs, sans les cartes Ordre 5/6.</li>
+        <li>Vous jouez en premier : 3 koku, 1 bois, 1 influence, 3 Troupes.</li>
+        <li>Troupes des rivaux, dans l’ordre : ${[3, 4, 4].slice(0, S.p.length - 1).join(', ')}. Ils n’utilisent aucune ressource.</li>
+        <li>Variante solo : pouvoirs de clan, de héros et de tactiques remplacés par les niveaux de l’automa.</li>
+      </ul>
+    </section>
+    <section style="--c:var(--gold)">
+      <h3>Chronique</h3>
+      <p>${S.log.join('<br>') || 'La guerre n’a pas commencé.'}</p>
+    </section>`;
+  }
+
+  $('app').innerHTML = h;
+
+  const all = (q, f) => document.querySelectorAll(q).forEach(b => b.onclick = () => { if (!busy) f(b); });
+  const done = () => { save(); render(); };
+
+  all('[data-v]', b => { sfxClick(); view = b.dataset.v; render(); });
+  all('[data-f]', b => { sfxClick(); snap(); S.river[S.river.indexOf(null)] = +b.dataset.f; done(); });
+  all('[data-r]', b => { const i = b.dataset.r; if (!bot && S.river[i] !== null) { sfxClick(); snap(); S.river[i] = null; done(); } });
+  all('[data-t]', b => { sfxClick(); const t = +b.dataset.t; p.tile = p.tile.includes(t) ? p.tile.filter(x => x !== t) : [...p.tile, t]; done(); });
+  all('[data-e]', b => {
+    snap();
+    const x = S.p[b.dataset.p], e = b.dataset.e;
+    x.ex[e] = !x.ex[e];
+    if (x.ex[e]) sfxGong(); else sfxClick();
+    if (e === 'tient' && x.ex[e]) S.p.forEach(o => { if (o !== x) o.ex.tient = false; });
+    done();
+  });
+  all('#next', next);
+  all('#orders', orders);
+  all('#clear', () => { sfxClick(); snap(); S.river = [null, null, null, null, null]; done(); });
+  all('#mute', () => { S.mute = !S.mute; done(); });
+  all('#undo', () => { if (hist.length) { sfxClick(); S = JSON.parse(hist.pop()); done(); } });
+  all('#reset', () => {
+    if (S.ask) { S = null; try { localStorage.removeItem(KEY); } catch (e) {} }
+    else S.ask = true;
+    render();
+  });
+
+  const calcFight = () => {
+    const f = S.p[S.cur || +$('foe').value];
+    const d = $('def').checked, tr = d && $('tr').checked;
+    const t = +$('nbT').value || 0;
+    const b = Math.floor(f.col[0] / 2) + (f.hero ? 1 : 0) + LV[S.lv].f + (tr ? 1 : 0);
+    const dice = Math.min(6, 3 + Math.floor(f.col[0] / 3) + (f.tile.includes(0) ? 1 : 0));
+    return { f, d, tr, t, b, dice };
+  };
+
+  all('#fight', () => {
+    sfxClash();
+    const { f, d, tr, t, b, dice } = calcFight();
+    $('res').innerHTML = `<p><b>${CLANS[f.clan][0]} ${f.clan} : force ${t + b}</b>${tr ? ', armure +1' : ''}. Lancez <b>${dice} dés</b>, gardez-en <b>${f.col[0] >= 5 ? 3 : 2}</b>. ${d ? 'Il défend : il lance en premier.' : 'Il attaque : vous lancez en premier.'}</p>
+      <p><small>Choix des dés : d’abord ceux qui lui donnent la victoire, puis le sang que votre armure n’annule pas, puis l’armure qui sauve une Troupe.</small></p>`;
+  });
+
+  all('#roll-dice', () => {
+    sfxClash();
+    const { f, dice } = calcFight();
+    const rolled = Array.from({ length: dice }, () => DIE_FACES[Math.floor(Math.random() * DIE_FACES.length)]);
+    $('dice-out').innerHTML = `<p><small>Tirage simulé pour ${f.clan} (${dice} dés) :</small></p>
+      <div class="dice-tray">${rolled.map((r, idx) => `<div class="die" style="animation-delay:${idx * 0.06}s"><div class="icon">${r.icon}</div><div class="lbl">${r.lbl}</div></div>`).join('')}</div>`;
+  });
+}
+
+// === Canvas : pétales de sakura et braises de bataille ===
+(function initParticles() {
+  const cv = $('bg-canvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  let w = 0, h = 0;
+  const parts = [];
+  const resize = () => {
+    w = cv.width = window.innerWidth;
+    h = cv.height = window.innerHeight;
+  };
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (let i = 0; i < 28; i++) {
+    const ember = i % 3 === 0;
+    parts.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: ember ? 1.5 + Math.random() * 2.2 : 3.5 + Math.random() * 4,
+      vx: ember ? (Math.random() - 0.5) * 0.35 : -0.35 - Math.random() * 0.45,
+      vy: ember ? -0.45 - Math.random() * 0.55 : 0.4 + Math.random() * 0.55,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.03,
+      ember,
+      a: 0.25 + Math.random() * 0.45
+    });
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, w, h);
+    for (const pt of parts) {
+      pt.x += pt.vx;
+      pt.y += pt.vy;
+      pt.rot += pt.vrot;
+      if (pt.y > h + 20) { pt.y = -15; pt.x = Math.random() * w; }
+      if (pt.y < -20) { pt.y = h + 15; pt.x = Math.random() * w; }
+      if (pt.x < -20) pt.x = w + 15;
+      if (pt.x > w + 20) pt.x = -15;
+
+      ctx.save();
+      ctx.translate(pt.x, pt.y);
+      ctx.rotate(pt.rot);
+      ctx.globalAlpha = pt.a;
+      if (pt.ember) {
+        ctx.fillStyle = '#ff9c4a';
+        ctx.beginPath();
+        ctx.arc(0, 0, pt.r, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = '#f5c2d1';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, pt.r, pt.r * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+render();
+</script>
+</body>
+</html>
